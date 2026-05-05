@@ -1,0 +1,7 @@
+# ignorar archivos .exe, .obj, .tds
+*.exe
+*.obj
+*.tds
+
+#ignorar la carpeta del visual
+.vscode/
