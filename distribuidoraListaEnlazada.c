@@ -1,22 +1,24 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <stdbool.h>
 #include <time.h>
 
 typedef struct Tarea {
     int tareaID; // numerico autoincremental comenzando en 1000
     char *descripcion;
     int duracion; // entre 10 - 100
-} tarea;
+}tarea;
 
 typedef struct Nodo {
     tarea T;
-    nodo *siguiente;
-} nodo;
+    struct Nodo * siguiente;
+}nodo;
 
 // funciones
 nodo * CrearListaVacia();
 nodo * CrearNodo(tarea T);
+tarea crearTarea(int id, char *descripcion, int duracion);
 void insertar(nodo ** start, nodo *nodo);
 void insertarFinal(nodo ** start, nodo *nodo);
 nodo * buscarNodo(nodo * start, int ID);
@@ -30,6 +32,54 @@ int main() {
     nodo * tareasRealizadas;
     tareasRealizadas = CrearListaVacia();
     
+    // !!! cargar tareas pendientes
+    int id = 1000;
+    char * buffer;
+    buffer = (char *) malloc(100 * (sizeof(char)));
+    char * descripcionNueva;
+    int duracionNueva;
+    int seguir;
+
+    do {
+        // desc nueva
+            printf("\nIngrese la descripcion para la nueva tarea: ");
+            gets(buffer);
+            fflush(stdin);
+
+            descripcionNueva = (char *) malloc((strlen(buffer)) * (sizeof(char)) + 1);
+            strcpy(descripcionNueva, buffer);
+
+            free(buffer);
+
+            // duracion nueva
+            do {
+                printf("\nIngrese la duracion de la nueva tarea: ");
+                scanf("%d", &duracionNueva);
+                if ((duracionNueva < 10) || (duracionNueva > 100)) {
+                    printf("\nLa duracion ingresada es invalida.\n");
+                }
+            } while ((duracionNueva < 10) || (duracionNueva > 100));
+
+            // genero la nueva tarea
+            tarea nuevaT = crearTarea(id, descripcionNueva, duracionNueva);
+            free(descripcionNueva);
+
+            // creo el nodo para la nueva tarea y la inserto en la lista
+            nodo *nuevo = CrearNodo(nuevaT);
+            insertar(&tareasPendientes, nuevo);
+
+            // aumento el id
+            id++;
+
+            // pregunto si quiero continuar
+            printf("\nDesea ingresar una nueva tarea? (SI: 1, NO: 0): ");
+            scanf("%d", &seguir);
+            fflush(stdin);
+        
+    } while (seguir == 1);
+    
+    
+
     return 0;
 }
 
@@ -43,6 +93,18 @@ nodo * CrearNodo(tarea T) {
     nuevo->T = T;
     nuevo->siguiente = NULL;
     return nuevo;
+}
+
+tarea crearTarea(int id, char *descripcion, int duracion) {
+    tarea nueva;
+
+    nueva.tareaID = id;
+    nueva.descripcion = (char *) malloc((strlen(descripcion) + 1) * (sizeof(char)));
+    strcpy(nueva.descripcion, descripcion);
+
+    nueva.duracion = duracion;
+
+    return nueva;
 }
 
 void insertar(nodo ** start, nodo *nodo) {
