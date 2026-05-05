@@ -24,8 +24,11 @@ nodo * quitarNodo(nodo **start, tarea T);
 void eliminarNodo(nodo * nodo);
 
 int main() {
-    nodo * start;
-    start = CrearListaVacia();
+    nodo * tareasPendientes;
+    tareasPendientes = CrearListaVacia();
+
+    nodo * tareasRealizadas;
+    tareasRealizadas = CrearListaVacia();
     
     return 0;
 }
@@ -62,7 +65,7 @@ void insertarFinal(nodo** start, nodo* nuevo) {
 // REVISAR
 nodo * buscarNodo(nodo * start, int ID) {
     nodo* aux = start;
-    while (aux && (aux->T != ID)) {
+    while (aux && (aux->T.tareaID != ID)) {
         aux = aux->siguiente;
     }
     return aux;
@@ -72,7 +75,7 @@ nodo * quitarNodo(nodo **start, tarea T) {
     nodo *aux = (*start);
     nodo *anterior = NULL;
 
-    while ((aux != NULL) && (aux->T != T)) {
+    while ((aux != NULL) && (aux->T.tareaID != T.tareaID)) {
         anterior = aux;
         aux = aux->siguiente;
     }
