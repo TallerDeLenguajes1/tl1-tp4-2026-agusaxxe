@@ -18,6 +18,10 @@ typedef struct Nodo {
 nodo * CrearListaVacia();
 nodo * CrearNodo(tarea T);
 void insertar(nodo ** start, nodo *nodo);
+void insertarFinal(nodo ** start, nodo *nodo);
+nodo * buscarNodo(nodo * start, int ID);
+nodo * quitarNodo(nodo **start, tarea T);
+void eliminarNodo(nodo * nodo);
 
 int main() {
     nodo * start;
@@ -41,4 +45,52 @@ nodo * CrearNodo(tarea T) {
 void insertar(nodo ** start, nodo *nodo) {
     nodo->siguiente = *start;
     *start = nodo;
+}
+
+void insertarFinal(nodo** start, nodo* nuevo) {
+    if(*start == NULL) {
+        *start = nuevo;
+    } else {
+        nodo* aux = *start;
+        while(aux->siguiente != NULL) {
+            aux = aux->siguiente;
+        }
+        aux->siguiente = nuevo;
+    }
+}
+
+// REVISAR
+nodo * buscarNodo(nodo * start, int ID) {
+    nodo* aux = start;
+    while (aux && (aux->T != ID)) {
+        aux = aux->siguiente;
+    }
+    return aux;
+}
+
+nodo * quitarNodo(nodo **start, tarea T) {
+    nodo *aux = (*start);
+    nodo *anterior = NULL;
+
+    while ((aux != NULL) && (aux->T != T)) {
+        anterior = aux;
+        aux = aux->siguiente;
+    }
+
+    if (aux != NULL) {
+        if (aux == (*start)) {
+            (*start) = aux->siguiente;
+        } else {
+            anterior->siguiente = aux->siguiente;
+        }
+        aux->siguiente = NULL;
+    }
+    
+    return (aux);
+}
+
+void eliminarNodo(nodo * nodo) {
+    if (nodo) {
+        free(nodo);
+    }
 }
